@@ -99,7 +99,6 @@
       max-width: 760px;
     }
     .bio-photo {
-      position: relative;
       flex: 0 0 120px;
       width: 120px;
       height: 120px;
@@ -109,12 +108,13 @@
       box-shadow: 0 0 0 6px rgba(42, 91, 180, 0.25);
     }
     .bio-photo img {
-      position: absolute;
-      width: 240px;      /* zoom level: increase to zoom in */
-      max-width: none;
-      height: auto;
-      left: -2px;        /* move right (+) or left (-) to centre the face */
-      top: -29px;        /* move down (+) or up (-) to centre the face */
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;          /* keeps proportions, no stretching */
+      object-position: 30% 19%;   /* point on the photo that is your face */
+      transform-origin: 30% 19%;  /* zoom from the face */
+      transform: translate(20%, 31%) scale(2.2); /* scale = zoom; translate = centre the face */
     }
     .bio p {
       font-size: 0.98rem;
