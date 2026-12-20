@@ -3,99 +3,158 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Geopolitics Papers</title>
+  <title>Geopolitical Analysis</title>
   <style>
     :root {
-      --bg: #0b1220;
-      --panel: #131d33;
-      --panel-hover: #1a2744;
-      --text: #e6ebf5;
-      --muted: #9aa8c7;
-      --accent: #d4a84b;
-      --accent-2: #3a7bd5;
-      --border: #22304f;
+      --navy: #051c2c;
+      --blue: #2251ff;
+      --blue-dark: #1a3fd1;
+      --blue-light: #e8eeff;
+      --bg: #f4f6f9;
+      --white: #ffffff;
+      --text: #1b2a3a;
+      --muted: #5b6b7d;
+      --border: #dfe4ec;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: Georgia, "Times New Roman", serif;
-      background:
-        radial-gradient(circle at 20% 10%, rgba(58, 123, 213, 0.15), transparent 40%),
-        radial-gradient(circle at 80% 90%, rgba(212, 168, 75, 0.12), transparent 40%),
-        var(--bg);
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
       color: var(--text);
       line-height: 1.7;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
     }
+
+    /* Header */
     .site-header {
-      background: linear-gradient(135deg, #0f1a30, #1c2b4d);
-      border-bottom: 3px solid var(--accent);
-      padding: 3rem 1.5rem;
-      text-align: center;
+      background: var(--navy);
+      color: var(--white);
+      padding: 3.5rem 1.5rem 3rem;
+      border-bottom: 4px solid var(--blue);
     }
-    .site-header h1 { font-size: 2.6rem; letter-spacing: 0.04em; color: var(--accent); }
-    .tagline { color: var(--muted); font-style: italic; margin-top: 0.5rem; }
+    .header-inner { max-width: 960px; margin: 0 auto; }
+    .site-header h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: normal;
+      font-size: 2.6rem;
+      letter-spacing: 0.01em;
+      line-height: 1.2;
+    }
+    .tagline {
+      color: #b9c7d8;
+      font-size: 1.1rem;
+      margin-top: 0.75rem;
+      max-width: 640px;
+    }
+
+    /* Layout */
     .container {
-      max-width: 900px;
+      max-width: 960px;
       width: 100%;
-      margin: 2.5rem auto;
+      margin: 3rem auto;
       padding: 0 1.5rem;
       flex: 1;
       display: grid;
-      gap: 1.75rem;
+      gap: 2rem;
     }
+
+    /* Paper cards */
     .paper-card {
-      background: var(--panel);
+      background: var(--white);
       border: 1px solid var(--border);
-      border-left: 4px solid var(--accent-2);
-      border-radius: 10px;
-      padding: 1.75rem 2rem;
-      transition: background 0.2s, transform 0.2s;
+      border-top: 4px solid var(--blue);
+      padding: 2rem 2.25rem;
+      transition: box-shadow 0.2s;
     }
-    .paper-card:hover { background: var(--panel-hover); transform: translateY(-2px); }
+    .paper-card:hover { box-shadow: 0 6px 18px rgba(5, 28, 44, 0.08); }
+
+    .paper-image {
+      display: block;
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      margin-bottom: 1.5rem;
+    }
+
     .paper-meta {
       display: flex;
       justify-content: space-between;
-      font-size: 0.85rem;
-      color: var(--accent);
+      font-size: 0.8rem;
+      color: var(--blue);
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.1em;
+      font-weight: bold;
+      margin-bottom: 0.6rem;
+    }
+    .paper-card h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: normal;
+      font-size: 1.6rem;
+      line-height: 1.3;
+      color: var(--navy);
       margin-bottom: 0.5rem;
     }
-    .paper-card h2 { font-size: 1.5rem; margin-bottom: 0.4rem; }
-    .authors { color: var(--muted); font-style: italic; margin-bottom: 0.75rem; }
-    .summary { margin-bottom: 1rem; }
-    .fulltext { margin-top: 1rem; border-top: 1px solid var(--border); padding-top: 1rem; }
-    .fulltext summary { cursor: pointer; color: var(--accent-2); font-weight: bold; user-select: none; }
-    .fulltext summary:hover { color: var(--accent); }
-    .paper-body { margin-top: 1rem; padding-left: 0.5rem; }
-    .paper-body h3 { color: var(--accent); margin: 1.25rem 0 0.5rem; font-size: 1.15rem; }
-    .paper-body p, .paper-body li { margin-bottom: 0.75rem; }
-    .paper-body ul { padding-left: 1.25rem; }
+    .authors {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+    }
+    .summary { margin-bottom: 1.25rem; color: var(--text); }
+
+    /* Full text toggle */
+    .fulltext {
+      margin-top: 1rem;
+      border-top: 1px solid var(--border);
+      padding-top: 1rem;
+    }
+    .fulltext summary {
+      cursor: pointer;
+      color: var(--blue);
+      font-weight: bold;
+      user-select: none;
+    }
+    .fulltext summary:hover { color: var(--navy); }
+    .paper-body { margin-top: 1.25rem; }
+    .paper-body h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: normal;
+      color: var(--navy);
+      font-size: 1.2rem;
+      margin: 1.5rem 0 0.5rem;
+      padding-bottom: 0.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .paper-body p { margin-bottom: 0.9rem; }
+
+    /* Buttons */
     .btn {
       display: inline-block;
-      margin-top: 0.5rem;
-      padding: 0.6rem 1.2rem;
-      background: var(--accent-2);
-      color: #fff;
+      margin-top: 1rem;
+      padding: 0.7rem 1.4rem;
+      background: var(--blue);
+      color: var(--white);
       text-decoration: none;
-      border-radius: 6px;
-      font-family: sans-serif;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
+      letter-spacing: 0.02em;
       transition: background 0.2s;
     }
-    .btn:hover { background: var(--accent); color: var(--bg); }
+    .btn:hover { background: var(--navy); }
+
+    /* Footer */
     .site-footer {
+      background: var(--navy);
+      color: #b9c7d8;
       text-align: center;
-      padding: 1.5rem;
-      color: var(--muted);
+      padding: 1.75rem;
       font-size: 0.9rem;
-      border-top: 1px solid var(--border);
     }
+
     @media (max-width: 600px) {
       .site-header h1 { font-size: 1.9rem; }
-      .paper-card { padding: 1.25rem; }
+      .paper-card { padding: 1.4rem; }
+      .paper-image { height: 180px; }
       .paper-meta { flex-direction: column; gap: 0.25rem; }
     }
   </style>
@@ -103,14 +162,16 @@
 <body>
 
   <header class="site-header">
-    <h1>Geopolitical Analysis</h1>
-    <p class="tagline">Research on AI and Chinese Soft Power and Foreign Policy</p>
+    <div class="header-inner">
+      <h1>Geopolitical Analysis</h1>
+      <p class="tagline">Research on AI and Chinese Soft Power and Foreign Policy</p>
+    </div>
   </header>
 
   <main class="container" id="papers"></main>
 
   <footer class="site-footer">
-    <p>&copy; <span id="year"></span> Geopolitics Papers</p>
+    <p>&copy; <span id="year"></span> Geopolitical Analysis</p>
   </footer>
 
   <script>
@@ -118,13 +179,25 @@
     // EDIT YOUR PAPERS HERE
     // type: "full" = text shown on the site
     // type: "link" = just a link to the paper
+    // sortDate: used to order papers (YYYY-MM, oldest first)
+    // image: optional picture filename uploaded to the repository
     // ============================================
     const papers = [
       {
+        type: "link",
+        sortDate: "2025-01",
+        title: "From Data to Departure: Potential Impacts of Artificial Intelligence on Youth Migration in Africa",
+        date: "2025",
+        summary: "While the use of AI in the public sector is increasing, discussions at the intersection of AI and migration have remained limited. In this project, in collaboration with the International Organization for Migration, I lead a research team in analyzing how AI could influence youth migration in Africa. Our team conducted novel, experimental analysis of how various LLMs respond to migration questions from the perspective of an Ethiopian prospective migrant: notably, we found an asymmetry between countries that actively desire migrants, like Japan, and recommended destinations.",
+        url: "https://github.com/user-attachments/files/36603511/IOM.x.HUFPI.Final.Copy.pdf"
+      },
+      {
         type: "full",
+        sortDate: "2026-10",
         title: "A Lesson in Strategic Ambiguity: China and the “Wa State” of Myanmar",
         authors: "Kelly Bokoum",
         date: "Oct 2026",
+        image: "wa-state.jpg",
         summary: "An analysis of Chinese interests and engagement in the “Wa State” of Myanmar.",
         url: "https://github.com/user-attachments/files/36599925/A.Lesson.in.Strategic.Ambiguity.China.and.the.Wa.State.pdf",
         content: `
@@ -152,9 +225,11 @@
       },
       {
         type: "full",
+        sortDate: "2026-12",
         title: "Enhancing Chinese Cultural Diplomacy through Xianxia (仙侠) and Inbound Tourism: An Unlikely Link",
         authors: "Kelly Bokoum",
         date: "Dec 2026",
+        image: "untamed.jpg",
         summary: "In the past three years, China has seen a significant increase in global interest in Chinese inbound tourism and Chinese cultural exports. This paper examines how policymakers can bridge the two to enhance cultural diplomacy.",
         url: "https://github.com/user-attachments/files/36603744/Enhancing.Cultural.Diplomacy.through.Xianxia.and.Inbound.Tourism.pdf",
         content: `
@@ -189,26 +264,30 @@
           <h3>Implications</h3>
           <p>There is a tension between growing international interest in China, the opportunity to showcase Chinese values and ideology as an alternative development model and international resistance to blatantly, top-down state-directed narratives. Improving tourism accessibility attracts more tourists, which creates opportunities for independently produced social media content, which may generate organic credibility for China. Modelling the K-pop industry’s success in Japan, xianxia producers should understand the aesthetic preferences of various markets to increase international viewership, while tourism providers’ knowledge of traveler profiles will enable tailored recommendations for cuisine, religious sites, etc. that promote mutual understanding. Finally, Beijing should model Seoul: “facilitate the production and dissemination of,” rather than solely “managing, regulating, and censoring C-dramas.” The final recommendation would model the tourism increase seen in Furong Town, following its appearance in a popular film, support PRC efforts to boost tourism to lesser-known cities and enhance people-to-people exchanges in diverse regions of China.</p>
         `
-      },
-      {
-        type: "link",
-        title: "From Data to Departure: Potential Impacts of Artificial Intelligence on Youth Migration in Africa",
-        date: "2025",
-        summary: "The use of AI in the public sector is increasing but discussions on the intersection of AI and migration have remained limited. In this project, in collaboration with the International Organization for Migration, I lead a research team in analyzing how AI could influence youth migration in Africa. Our team conducted novel, experimental analysis of how various LLMs respond to migration questions from the perspective of an Ethiopian prospective migrant: notably, we found an asymmetry between countries that actively desire migrants, like Japan, and recommended destinations.",
-        url: "https://github.com/user-attachments/files/36603511/IOM.x.HUFPI.Final.Copy.pdf"
       }
     ];
 
     // ============================================
     // DISPLAY (no need to edit below this line)
+    // Papers are sorted oldest to newest by sortDate.
+    // To show newest first, swap a and b in the sort.
     // ============================================
     const container = document.getElementById("papers");
 
-    papers.forEach((paper, index) => {
+    const sortedPapers = papers.slice().sort((a, b) =>
+      a.sortDate.localeCompare(b.sortDate)
+    );
+
+    sortedPapers.forEach((paper, index) => {
       const card = document.createElement("article");
       card.className = "paper-card";
 
+      const imageHTML = paper.image
+        ? `<img class="paper-image" src="${paper.image}" alt="${paper.title}">`
+        : "";
+
       const meta = `
+        ${imageHTML}
         <div class="paper-meta">
           <span>Paper ${index + 1}</span>
           ${paper.date ? `<span>${paper.date}</span>` : ""}
