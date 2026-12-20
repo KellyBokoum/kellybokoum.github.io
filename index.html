@@ -4,183 +4,320 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Geopolitical Analysis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --navy: #051c2c;
-      --blue: #2251ff;
-      --blue-dark: #1a3fd1;
-      --blue-light: #e8eeff;
-      --bg: #f4f6f9;
-      --white: #ffffff;
-      --text: #1b2a3a;
-      --muted: #5b6b7d;
-      --border: #dfe4ec;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: "Helvetica Neue", Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.7;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
+      --ink: #0b1d3a;
+      --ink-soft: #1d3461;
+      --cobalt: #2a5bb4;
+      --mist: #dfe8f5;
+      --paper: #f6f5f1;
+      --card: #ffffff;
+      --text: #22304a;
+      --muted: #6a7790;
+      --rule: #d7dde8;
+      --serif: "Libre Baskerville", Georgia, "Times New Roman", serif;
+      --sans: "Inter", "Helvetica Neue", Arial, sans-serif;
     }
 
-    /* Header */
-    .site-header {
-      background: var(--navy);
-      color: var(--white);
-      padding: 3.5rem 1.5rem 3rem;
-      border-bottom: 4px solid var(--blue);
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--sans);
+      font-weight: 400;
+      background:
+        linear-gradient(rgba(42, 91, 180, 0.035) 1px, transparent 1px) 0 0 / 100% 36px,
+        var(--paper);
+      color: var(--text);
+      line-height: 1.75;
+      min-height: 100vh;
     }
-    .header-inner { max-width: 960px; margin: 0 auto; }
-    .site-header h1 {
-      font-family: Georgia, "Times New Roman", serif;
-      font-weight: normal;
-      font-size: 2.6rem;
-      letter-spacing: 0.01em;
-      line-height: 1.2;
+
+    /* ---------- Masthead ---------- */
+    .masthead {
+      background: var(--ink);
+      color: #ffffff;
+      position: relative;
+      overflow: hidden;
+      padding: 4.5rem 1.5rem 4rem;
+    }
+    .masthead::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 85% 20%, rgba(42, 91, 180, 0.55), transparent 45%),
+        radial-gradient(circle at 10% 100%, rgba(120, 160, 230, 0.18), transparent 40%);
+      pointer-events: none;
+    }
+    .masthead::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--cobalt), #9fbcec 60%, transparent);
+    }
+    .masthead-inner {
+      position: relative;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .kicker {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: #9fbcec;
+      margin-bottom: 1.25rem;
+    }
+    .masthead h1 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 3rem;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      max-width: 760px;
     }
     .tagline {
-      color: #b9c7d8;
-      font-size: 1.1rem;
-      margin-top: 0.75rem;
-      max-width: 640px;
+      margin-top: 1.25rem;
+      font-size: 1.05rem;
+      font-weight: 300;
+      color: #c6d4ea;
+      max-width: 620px;
     }
 
-    /* Layout */
-    .container {
-      max-width: 960px;
-      width: 100%;
-      margin: 3rem auto;
+    /* ---------- Bio ---------- */
+    .bio {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+      margin-top: 2.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(159, 188, 236, 0.25);
+      max-width: 760px;
+    }
+    .bio-photo {
+      flex: 0 0 110px;
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #9fbcec;
+      box-shadow: 0 0 0 6px rgba(42, 91, 180, 0.25);
+    }
+    .bio p {
+      font-size: 0.98rem;
+      font-weight: 300;
+      color: #dbe5f4;
+      line-height: 1.7;
+    }
+    .bio strong {
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    /* ---------- Feed ---------- */
+    .feed {
+      max-width: 1000px;
+      margin: 4rem auto 5rem;
       padding: 0 1.5rem;
-      flex: 1;
       display: grid;
-      gap: 2rem;
+      gap: 2.5rem;
     }
 
-    /* Paper cards */
     .paper-card {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-top: 4px solid var(--blue);
-      padding: 2rem 2.25rem;
-      transition: box-shadow 0.2s;
+      display: grid;
+      grid-template-columns: 90px 1fr;
+      background: var(--card);
+      border: 1px solid var(--rule);
+      box-shadow: 0 1px 0 rgba(11, 29, 58, 0.04);
+      transition: box-shadow 0.25s ease, transform 0.25s ease;
     }
-    .paper-card:hover { box-shadow: 0 6px 18px rgba(5, 28, 44, 0.08); }
+    .paper-card:hover {
+      box-shadow: 0 14px 34px rgba(11, 29, 58, 0.09);
+      transform: translateY(-3px);
+    }
+
+    /* Index numeral column */
+    .index-col {
+      border-right: 1px solid var(--rule);
+      padding: 2rem 0 0;
+      text-align: center;
+      background: linear-gradient(180deg, #f3f6fb, #ffffff);
+    }
+    .index-num {
+      font-family: var(--serif);
+      font-size: 1.8rem;
+      color: var(--cobalt);
+      line-height: 1;
+    }
+    .index-label {
+      display: block;
+      margin-top: 0.5rem;
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .card-body {
+      padding: 2rem 2.5rem 2.25rem;
+    }
 
     .paper-image {
       display: block;
       width: 100%;
-      height: 260px;
+      height: 250px;
       object-fit: cover;
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.75rem;
+      filter: saturate(0.9);
     }
 
-    .paper-meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.8rem;
-      color: var(--blue);
+    .paper-date {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      letter-spacing: 0.1em;
-      font-weight: bold;
+      color: var(--cobalt);
       margin-bottom: 0.6rem;
     }
+
     .paper-card h2 {
-      font-family: Georgia, "Times New Roman", serif;
-      font-weight: normal;
-      font-size: 1.6rem;
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 1.55rem;
       line-height: 1.3;
-      color: var(--navy);
-      margin-bottom: 0.5rem;
+      color: var(--ink);
+      margin-bottom: 0.6rem;
     }
+
     .authors {
+      font-size: 0.9rem;
       color: var(--muted);
-      font-size: 0.95rem;
+      font-style: italic;
       margin-bottom: 1rem;
     }
-    .summary { margin-bottom: 1.25rem; color: var(--text); }
 
-    /* Full text toggle */
+    .summary {
+      color: var(--text);
+      margin-bottom: 1.25rem;
+    }
+
+    /* Full text disclosure */
     .fulltext {
-      margin-top: 1rem;
-      border-top: 1px solid var(--border);
+      border-top: 1px solid var(--rule);
       padding-top: 1rem;
+      margin-top: 0.5rem;
     }
     .fulltext summary {
       cursor: pointer;
-      color: var(--blue);
-      font-weight: bold;
+      list-style: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
       user-select: none;
     }
-    .fulltext summary:hover { color: var(--navy); }
-    .paper-body { margin-top: 1.25rem; }
-    .paper-body h3 {
-      font-family: Georgia, "Times New Roman", serif;
-      font-weight: normal;
-      color: var(--navy);
-      font-size: 1.2rem;
-      margin: 1.5rem 0 0.5rem;
-      padding-bottom: 0.25rem;
-      border-bottom: 1px solid var(--border);
+    .fulltext summary::-webkit-details-marker { display: none; }
+    .fulltext summary::before {
+      content: "+";
+      display: inline-block;
+      width: 1.4rem;
+      font-size: 1rem;
+      color: var(--cobalt);
     }
-    .paper-body p { margin-bottom: 0.9rem; }
+    .fulltext[open] summary::before { content: "–"; }
+    .fulltext summary:hover { color: var(--cobalt); }
+
+    .paper-body {
+      margin-top: 1.5rem;
+      padding-left: 1.4rem;
+      border-left: 2px solid var(--mist);
+    }
+    .paper-body h3 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 1.12rem;
+      color: var(--ink);
+      margin: 1.75rem 0 0.6rem;
+    }
+    .paper-body p {
+      margin-bottom: 0.95rem;
+      font-size: 0.97rem;
+    }
 
     /* Buttons */
     .btn {
       display: inline-block;
-      margin-top: 1rem;
-      padding: 0.7rem 1.4rem;
-      background: var(--blue);
-      color: var(--white);
+      margin-top: 1.25rem;
+      padding: 0.6rem 1.5rem;
+      border: 1px solid var(--ink-soft);
+      border-radius: 999px;
+      color: var(--ink);
       text-decoration: none;
-      font-size: 0.9rem;
-      letter-spacing: 0.02em;
-      transition: background 0.2s;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
     }
-    .btn:hover { background: var(--navy); }
-
-    /* Footer */
-    .site-footer {
-      background: var(--navy);
-      color: #b9c7d8;
-      text-align: center;
-      padding: 1.75rem;
-      font-size: 0.9rem;
+    .btn:hover {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
     }
 
-    @media (max-width: 600px) {
-      .site-header h1 { font-size: 1.9rem; }
-      .paper-card { padding: 1.4rem; }
+    /* ---------- Responsive ---------- */
+    @media (max-width: 700px) {
+      .masthead h1 { font-size: 2.1rem; }
+      .bio { flex-direction: column; align-items: flex-start; gap: 1.25rem; }
+      .bio-photo { width: 90px; height: 90px; flex-basis: 90px; }
+      .paper-card { grid-template-columns: 1fr; }
+      .index-col {
+        border-right: none;
+        border-bottom: 1px solid var(--rule);
+        padding: 1rem;
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        text-align: left;
+      }
+      .index-label { margin-top: 0; }
+      .card-body { padding: 1.5rem; }
       .paper-image { height: 180px; }
-      .paper-meta { flex-direction: column; gap: 0.25rem; }
+      .paper-body { padding-left: 0.9rem; }
     }
   </style>
 </head>
 <body>
 
-  <header class="site-header">
-    <div class="header-inner">
+  <header class="masthead">
+    <div class="masthead-inner">
+      <p class="kicker">Research Series</p>
       <h1>Geopolitical Analysis</h1>
       <p class="tagline">Research on AI and Chinese Soft Power and Foreign Policy</p>
+
+      <div class="bio">
+        <img class="bio-photo" src="Kelly.jpg" alt="Kelly Bokoum">
+        <p>
+          <strong>Kelly Bokoum</strong> is a senior at Harvard University studying Government and Economics with a Citation in Mandarin Chinese. Her interests include AI adoption and venture capital in emerging markets, comparative politics across the United States, West Africa, and Asia, and race and gender.
+        </p>
+      </div>
     </div>
   </header>
 
-  <main class="container" id="papers"></main>
-
-  <footer class="site-footer">
-    <p>&copy; <span id="year"></span> Geopolitical Analysis</p>
-  </footer>
+  <main class="feed" id="papers"></main>
 
   <script>
     // ============================================
     // EDIT YOUR PAPERS HERE
     // type: "full" = text shown on the site
     // type: "link" = just a link to the paper
-    // sortDate: used to order papers (YYYY-MM, oldest first)
+    // sortDate: used to order papers (YYYY-MM)
     // image: optional picture filename uploaded to the repository
+    // Papers are shown newest first.
     // ============================================
     const papers = [
       {
@@ -269,13 +406,12 @@
 
     // ============================================
     // DISPLAY (no need to edit below this line)
-    // Papers are sorted oldest to newest by sortDate.
-    // To show newest first, swap a and b in the sort.
     // ============================================
     const container = document.getElementById("papers");
 
+    // Newest first
     const sortedPapers = papers.slice().sort((a, b) =>
-      a.sortDate.localeCompare(b.sortDate)
+      b.sortDate.localeCompare(a.sortDate)
     );
 
     sortedPapers.forEach((paper, index) => {
@@ -286,24 +422,29 @@
         ? `<img class="paper-image" src="${paper.image}" alt="${paper.title}">`
         : "";
 
-      const meta = `
+      const body = `
         ${imageHTML}
-        <div class="paper-meta">
-          <span>Paper ${index + 1}</span>
-          ${paper.date ? `<span>${paper.date}</span>` : ""}
-        </div>
+        ${paper.date ? `<p class="paper-date">${paper.date}</p>` : ""}
         <h2>${paper.title}</h2>
         ${paper.authors ? `<p class="authors">${paper.authors}</p>` : ""}
         <p class="summary">${paper.summary}</p>
       `;
 
+      const indexCol = `
+        <div class="index-col">
+          <span class="index-num">${String(index + 1).padStart(2, "0")}</span>
+          <span class="index-label">Paper</span>
+        </div>
+      `;
+
+      let inner;
       if (paper.type === "link") {
-        card.innerHTML = meta + `
+        inner = body + `
           <a class="btn" href="${paper.url}" target="_blank" rel="noopener noreferrer">
             Read paper &rarr;
           </a>`;
       } else {
-        card.innerHTML = meta + `
+        inner = body + `
           <details class="fulltext">
             <summary>Read full text</summary>
             <div class="paper-body">${paper.content}</div>
@@ -311,10 +452,9 @@
           ${paper.url ? `<a class="btn" href="${paper.url}" target="_blank" rel="noopener noreferrer">Download PDF &rarr;</a>` : ""}`;
       }
 
+      card.innerHTML = indexCol + `<div class="card-body">${inner}</div>`;
       container.appendChild(card);
     });
-
-    document.getElementById("year").textContent = new Date().getFullYear();
   </script>
 </body>
 </html>
